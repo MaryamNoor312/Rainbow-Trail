@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rainbow Trail</title>
+<style>
+  body{margin:0; height:100vh; background:#111; overflow:hidden;}
+  span{position:absolute; pointer-events:none; font-size:24px; font-weight:bold; transition:0.3s;}
+</style>
+</head>
+<body>
+<script>
+document.addEventListener("mousemove",e=>{
+  const span=document.createElement("span");
+  span.textContent="★";
+  span.style.left=e.pageX+"px";
+  span.style.top=e.pageY+"px";
+  span.style.color=`hsl(${Math.random()*360},100%,50%)`;
+  document.body.appendChild(span);
+  setTimeout(()=>span.remove(),800);
+});
+</script>
+</body>
+</html>
